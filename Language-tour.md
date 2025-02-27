@@ -85,16 +85,16 @@ You might have noticed that there was no mention of the usual arithmetic or logi
 #### Logical (`Bool`)
 ```jill
 Bool::and(
-	Bool::not(isEmpty),
-	Bool::eq(first, 3)
+    Bool::not(isEmpty),
+    Bool::eq(first, 3)
 )
 ```
 
 #### Arithmetic (`Int`)
 ```jill
 Int::mult(
-	factor,
-	Int::sub(7, 5),
+    factor,
+    Int::sub(7, 5),
 )
 ```
 
@@ -144,10 +144,10 @@ Jill's functions work in a way similar to other functional languages - instead o
 fn isPositive x = Bool::gt(x, 0).
 
 fn clamp x minValue maxValue =
-	Int::min(
-		Int::max(x, minValue),
-		maxValue
-	).
+    Int::min(
+        Int::max(x, minValue),
+        maxValue
+    ).
 ```
 > [!NOTE]
 > Unlike variables, whose expression is evaluated *at creation*, function's expression is evaluated during *each function call* (as it might depend on function's arguments). 
@@ -156,9 +156,9 @@ fn clamp x minValue maxValue =
 Since our return expression can get complex, it can be useful to extract parts of it in helper variables before the return expression:
 ```jill
 fn isOdd x =
-	let modTwo = Int::mod(x, 2),
+    let modTwo = Int::mod(x, 2),
 
-	Bool::eq(modTwo, 1).
+    Bool::eq(modTwo, 1).
 ```
 > [!NOTE]
 > Variables defined inside a function body are *local* to that function, meaning they cannot be accessed outside that function.
@@ -169,16 +169,16 @@ We can even start our function with helper functions (in cases when their functi
 
 ```jill
 fn isUsernameValid username =
-	fn isLongEnough usernameLength = Bool::ge(usernameLength, 3).
+    fn isLongEnough usernameLength = Bool::ge(usernameLength, 3).
 
-	fn isNotTooLong usernameLength = Bool::le(usernameLength, 50).
+    fn isNotTooLong usernameLength = Bool::le(usernameLength, 50).
 
-	let usernameLength = String::length(username),
+    let usernameLength = String::length(username),
 
-	Bool::and(
-		isLongEnough(usernameLength),
-		isNotTooLong(usernameLength),
-	).
+    Bool::and(
+        isLongEnough(usernameLength),
+        isNotTooLong(usernameLength),
+    ).
 ```
 This occurs as a common pattern when we might want to provide a nice interface for our functionality, but the actual implementation requires some additional details (e.g. tail-recursive implementations).
 
@@ -237,16 +237,16 @@ let theOnlyWay = Up().
 Of course, you can use any combination of variants and fields that you need to model your data, e.g. a binary tree:
 ```jill
 type BinaryTree = 
-	Null, 
-	Node(left, value, right).
+    Null, 
+    Node(left, value, right).
 ```
 
 ... or even Jill's expressions:
 ```jill
 type Expression =
-	Literal(value),
-	Variable(identifier),
-	FunctionCall(functionName, arguments).
+    Literal(value),
+    Variable(identifier),
+    FunctionCall(functionName, arguments).
 ```
 
 
@@ -271,11 +271,11 @@ Those functions are built into the compiler and available at any point in your c
 
 ```jill
 fn abs x =
-	ifElse(
-		Bool::ge(x, 0),
-		x,
-		Int::neg(x)
-	).
+    ifElse(
+        Bool::ge(x, 0),
+        x,
+        Int::neg(x)
+    ).
 ```
 
 #### If
@@ -283,11 +283,11 @@ fn abs x =
 
 ```jill
 fn playGame =
-	. . .
-	
-	let playAgain = . . .
+    . . .
+    
+    let playAgain = . . .
 
-	if(playAgain, playGame()).
+    if(playAgain, playGame()).
 ```
 > [!TIP]
 > `if` is helpful with *optional actions* - where there is an action (without a meaningful result) which you *might* or *might not* want to perform, depending on the situation your program is in.
@@ -300,18 +300,18 @@ It takes the value whose variant we are trying to determine as the first argumen
 
 ```jill
 fn move point direction =
-	Direction:match(
-		-- direction to match on
-		direction,
-		-- Up
-		Point:updateY(point, 1),
-		-- Down
-		Point:updateY(point, Int::neg(1)),
-		-- Left
-		Point:updateX(point, Int::neg(1)),
-		-- Right
-		Point:updateX(point, 1),
-	).
+    Direction:match(
+        -- direction to match on
+        direction,
+        -- Up
+        Point:updateY(point, 1),
+        -- Down
+        Point:updateY(point, Int::neg(1)),
+        -- Left
+        Point:updateX(point, Int::neg(1)),
+        -- Right
+        Point:updateX(point, 1),
+    ).
 ```
 > [!IMPORTANT]
 > Unlike field accessors and updaters, which are *variant-associated* (they are prefixed by the name of the variant), `match` is ***type-associated*** (prefixed by the name of the entire type).
@@ -321,17 +321,17 @@ fn move point direction =
 Since each of the `match`'s expressions corresponds with one variant, we can safely perform any action related to that variant (e.g. access its fields):
 ```jill
 fn countTreeNodes t =
-	BinaryTree:match(
-		t,
-		0,
-		Int::inc(
-			Int::add(
-				-- at this point, we know that `t` is a `Node`
-				countTreeNodes(BinaryTree:left(t)),
-				countTreeNodes(BinaryTree:right(t)),
-			)
-		)
-	).
+    BinaryTree:match(
+        t,
+        0,
+        Int::inc(
+            Int::add(
+                -- at this point, we know that `t` is a `Node`
+                countTreeNodes(BinaryTree:left(t)),
+                countTreeNodes(BinaryTree:right(t)),
+            )
+        )
+    ).
 ```
 
 
@@ -356,24 +356,24 @@ That would require 5 "print" actions:
 However, an expression can only contain *one* function call, meaning each of these would have to be a *separate expression* and their results *discarded*:
 ```jill
 fn printAttemptCount totalAttempts =
-	let _ = Output::println(),	
-	let _ = Output::printString("It took you "),	
-	let _ = Output::printInt(totalAttempts),	
-	let _ = Output::printString(" attempts to guess the number!"),	
+    let _ = Output::println(),	
+    let _ = Output::printString("It took you "),	
+    let _ = Output::printInt(totalAttempts),	
+    let _ = Output::printString(" attempts to guess the number!"),	
 
-	Output::println().	
+    Output::println().	
 ```
 
 As this "series of actions" pattern occurs rather frequently, we have introduced a `do` built-in function as *syntax sugar* for that exact behaviour - perform a series of "actions" (functions), discarding the intermediate results, and return the result of the *last* function in the series:
 ```jill
 fn printAttemptCount totalAttempts =
-	do(
-		Output::println(),
-		Output::printString("It took you "),
-		Output::printInt(totalAttempts),
-		Output::printString(" attempts to guess the number!"),
-		Output::println()
-	).
+    do(
+        Output::println(),
+        Output::printString("It took you "),
+        Output::printInt(totalAttempts),
+        Output::printString(" attempts to guess the number!"),
+        Output::println()
+    ).
 ```
 
 
@@ -381,15 +381,15 @@ fn printAttemptCount totalAttempts =
 Due to the limitations of its underlying platform, Jill has *manual* memory management, meaning that the programmer has to explicitly release all allocated memory using `Memory::deAlloc` function from the Jack standard library. However, to make memory management a bit easier (or at least more elegant), a `free` built-in function is provided, which takes *one **or more*** variables and applies the `deAlloc` function to all of them, enabling you to release them in "one go", rather then having to write the full function name several times (and probably wrapping them all in a `do` block):
 ```jill
 fn playGame game =
-	. . .
+    . . .
 
-	do(
-		. . .
+    do(
+        . . .
 
-		free(point, direction, game),
+        free(point, direction, game),
 
-		. . .
-	).
+        . . .
+    ).
 ```
 
 
@@ -397,7 +397,7 @@ fn playGame game =
 Sometimes you know that you are going to need some function (or a general *code block*), but you might not know what *exactly* do you need ***right now*** - in that case, you can write a `todo` block as a *placeholder* for the eventual implementation, enabling you to compile and run your code (to e.g. test some other part of your functionality):
 ```jill
 fn move ball =
-	todo("Need to figure out the maths first").
+    todo("Need to figure out the maths first").
 ```
 
 > [!WARNING]
@@ -417,22 +417,22 @@ We've already seen examples from the `Bool` and `Int` modules - here are a few e
 ### `List`
 ```jill
 fn test l =
-	Bool::eq(
-		List::length(l),
-		List::length(List::reverse(l))
-	).
+    Bool::eq(
+        List::length(l),
+        List::length(List::reverse(l))
+    ).
 ```
 
 ### `Random`
 ```jill
 fn main =
-	let seed = . . .,
-	
-	let random = Random::Random(seed),
+    let seed = . . .,
+    
+    let random = Random::Random(seed),
 
-	let randomGrade = Random::fromRange(random, 1, 6),
+    let randomGrade = Random::fromRange(random, 1, 6),
 
-	. . .
+    . . .
 ```
 
 > [!IMPORTANT]
@@ -467,10 +467,10 @@ fn onlyPositives nums = List::filter(nums, &isPositive).
 Sometimes we want to apply *one* function out of *several possibilities*, but the choice might differ based on the situation we are in - we can handle that by *storing the "chosen" function in a variable* and then using that variable to apply whichever function we have chosen:
 ```jill
 fn playTurn game isPlayersTurn =
-	let turn = ifElse(isPlayersTurn, &Player::turn, &Ai::turn),
-	let newGameState = turn(game),
-	
-	. . .
+    let turn = ifElse(isPlayersTurn, &Player::turn, &Ai::turn),
+    let newGameState = turn(game),
+    
+    . . .
 ```
 
 #### Captures (returning from function as result)
@@ -482,9 +482,9 @@ How to resolve this situation? Break it into two steps - create one function, wh
 
 ```jill
 fn isGreaterThan x =
-	fn isGreaterThanX num [x] =	Bool::gt(num, x).
+    fn isGreaterThanX num [x] =	Bool::gt(num, x).
 
-	&isGreaterThanX.
+    &isGreaterThanX.
 ```
 
 We capture values from the parent function's scope by listing them in square brackets (`[]`), placed *after* the function's direct arguments.
@@ -492,18 +492,18 @@ We capture values from the parent function's scope by listing them in square bra
 At that point, we have a *single argument function* which has access to *the benchmark value*, meaning we can pass it on to our filter:
 ```jill
 fn main =
-	. . .
-	
-	-- @type List(Int)
-	let l = . . .,
+    . . .
+    
+    -- @type List(Int)
+    let l = . . .,
 
-	let input = Keyboard::readInt(),
+    let input = Keyboard::readInt(),
 
-	-- @type Fn(Int) -> Bool
-	let isGreaterThanInput = isGreaterThan(input),
-	let onlyGreaterThanInput = List::filter(l, &isGreaterThanInput),
+    -- @type Fn(Int) -> Bool
+    let isGreaterThanInput = isGreaterThan(input),
+    let onlyGreaterThanInput = List::filter(l, &isGreaterThanInput),
 
-	. . .
+    . . .
 ```
 
 
@@ -521,63 +521,63 @@ let origin = Point(0, 0).
 
 
 fn _printPoint point = do(
-	Output::printString("("),
-	Output::printInt(Point:x(point)),
-	Output::printString(", "),
-	Output::printInt(Point:y(point)),
-	Output::printString(")"),
+    Output::printString("("),
+    Output::printInt(Point:x(point)),
+    Output::printString(", "),
+    Output::printInt(Point:y(point)),
+    Output::printString(")"),
 ).
 
 -- Apply a series of movements to a starting point.
 -- @type Point, List(Direction) -> Point
 fn travel point directions =
-	-- Moves the provided point in the specified direction.
-	-- @type Direction, Point -> Point
-	fn move direction point =
-		let oldX = Point:x(point),
-		let oldY = Point:y(point),
+    -- Moves the provided point in the specified direction.
+    -- @type Direction, Point -> Point
+    fn move direction point =
+        let oldX = Point:x(point),
+        let oldY = Point:y(point),
 
-		Direction:match(
-			direction,
-			-- Up
-			Point:updateY(point, Int::inc(oldY)),
-			-- Down
-			Point:updateY(point, Int::dec(oldY)),
-			-- Left
-			Point:updateX(point, Int::dec(oldX)),
-			-- Right
-			Point:updateX(point, Int::inc(oldX)),
-		).
-	
-	List::fold(directions, point, &move).
+        Direction:match(
+            direction,
+            -- Up
+            Point:updateY(point, Int::inc(oldY)),
+            -- Down
+            Point:updateY(point, Int::dec(oldY)),
+            -- Left
+            Point:updateX(point, Int::dec(oldX)),
+            -- Right
+            Point:updateX(point, Int::inc(oldX)),
+        ).
+    
+    List::fold(directions, point, &move).
 
 fn main =
-	let travelPath = [Up(), Left(), Left(), Up(), Right(), Down(), Up()],
-	let travelDestination = travel(origin, travelPath),
+    let travelPath = [Up(), Left(), Left(), Up(), Right(), Down(), Up()],
+    let travelDestination = travel(origin, travelPath),
 
-	do(
-		List::dispose(travelPath),
-		_printPoint(travelDestination)
-	).
+    do(
+        List::dispose(travelPath),
+        _printPoint(travelDestination)
+    ).
 ```
 
 ### General remarks
 - comments start with `--` and span a single line
 - there are no type annotations
-	- you can, however, hint the type (most commonly in a `@type` comment)
+    - you can, however, hint the type (most commonly in a `@type` comment)
 - the order of declarations within a module is:
-	1. `type`s
-	2. `let`s
-	3. `fn`s
+    1. `type`s
+    2. `let`s
+    3. `fn`s
 - the order of items within a function is:
-	1. local functions
-	2. local variables
-	3. return expression
+    1. local functions
+    2. local variables
+    3. return expression
 - top level declarations all end with a period (`.`)
 - type variants are separated with a comma (`,`)
 - within a function
-	- local functions end with a period (`.`)
-	- local variables end with a comma (`,`)
+    - local functions end with a period (`.`)
+    - local variables end with a comma (`,`)
 - variable and function names typically use `camelCase`
 - type names typically use `PascalCase`
 - functions which are meant to be treated as "module-internal" (i.e. not supposed to be used from other modules) typically start with an underscore (`_`)
