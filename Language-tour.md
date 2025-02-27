@@ -578,6 +578,7 @@ fn main =
 - within a function
     - local functions end with a period (`.`)
     - local variables end with a comma (`,`)
+- Jill is whitespace **insensitive** - blocks start with an equals sign (`=`) and end with a period (`.`)
 - variable and function names typically use `camelCase`
 - type names typically use `PascalCase`
 - functions which are meant to be treated as "module-internal" (i.e. not supposed to be used from other modules) typically start with an underscore (`_`)
